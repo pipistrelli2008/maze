@@ -1,4 +1,3 @@
-const CELLSIZE = 50;
 let mazeData;
 
 async function setup() {
@@ -15,6 +14,7 @@ function draw() {
 
 function drawGrid(){
     const SIZE = mazeData.size;
+    const CELLSIZE = mazeData.cellsize
     const XOFFSET = (windowWidth - CELLSIZE * SIZE) /2;
     const YOFFSET = (windowHeight - CELLSIZE * SIZE) /2;
     stroke(255);
@@ -35,4 +35,14 @@ function drawGrid(){
             }
         }
     }
+startcell = [XOFFSET + (mazeData.start[1] + 0.5) * CELLSIZE, YOFFSET + (mazeData.start[0] + 0.5) * CELLSIZE]
+endcell = [XOFFSET + (mazeData.end[1] + 0.5) * CELLSIZE, YOFFSET + (mazeData.end[0] + 0.5) * CELLSIZE]
+
+stroke(255)
+strokeWeight(1)
+fill(255);
+textAlign(CENTER, CENTER);
+textSize(CELLSIZE / 2);
+text('S', startcell[0], startcell[1])
+text('E', endcell[0], endcell[1])
 }
