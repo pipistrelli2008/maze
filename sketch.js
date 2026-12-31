@@ -2,7 +2,12 @@ let mazeData;
 
 async function setup() {
     mazeData = await loadJSON('maze.json');
-    createCanvas(windowWidth, windowHeight);
+    const canvasSize = mazeData.size * mazeData.cellsize + 5;
+    let canvas = createCanvas(canvasSize, canvasSize);
+    canvas.parent('maze-container');
+    select('#undo-btn').mousePressed(undoButton);
+    select('#reset-btn').mousePressed(eraseButton);
+    select('#solutions-btn').mousePressed(revealSolutionsButton);
     console.log(mazeData);
     noLoop();
 }
@@ -12,11 +17,20 @@ function draw() {
     drawGrid();
 }
 
+function keyPressed(){
+    if (key === BACKSPACE || key === DELETE){
+        undoButton();
+    }
+    if (key === 'e' || key === 'E'){
+        eraseButton();
+    }
+}
+
 function drawGrid(){
     const SIZE = mazeData.size;
-    const CELLSIZE = mazeData.cellsize
-    const XOFFSET = (windowWidth - CELLSIZE * SIZE) /2;
-    const YOFFSET = (windowHeight - CELLSIZE * SIZE) /2;
+    const CELLSIZE = mazeData.cellsize;
+    const XOFFSET = 2.5;
+    const YOFFSET = 2.5;
     stroke(255);
     strokeWeight(5);
     for (let r = 0; r < SIZE; r++){
@@ -35,14 +49,26 @@ function drawGrid(){
             }
         }
     }
-startcell = [XOFFSET + (mazeData.start[1] + 0.5) * CELLSIZE, YOFFSET + (mazeData.start[0] + 0.5) * CELLSIZE]
-endcell = [XOFFSET + (mazeData.end[1] + 0.5) * CELLSIZE, YOFFSET + (mazeData.end[0] + 0.5) * CELLSIZE]
+startcell = [XOFFSET + (mazeData.start[1] + 0.5) * CELLSIZE, YOFFSET + (mazeData.start[0] + 0.5) * CELLSIZE];
+endcell = [XOFFSET + (mazeData.end[1] + 0.5) * CELLSIZE, YOFFSET + (mazeData.end[0] + 0.5) * CELLSIZE];
 
-stroke(255)
-strokeWeight(1)
+stroke(255);
+strokeWeight(1);
 fill(255);
 textAlign(CENTER, CENTER);
 textSize(CELLSIZE / 2);
-text('S', startcell[0], startcell[1])
-text('E', endcell[0], endcell[1])
+text('S', startcell[0], startcell[1]);
+text('E', endcell[0], endcell[1]);
 }
+
+    function undoButton(){
+        console.log('Undo button triggered');
+    }
+
+    function eraseButton(){
+        console.log('Erase button triggered');
+    }
+
+    function revealSolutionsButton(){
+        console.log('Give up triggered');
+    }
