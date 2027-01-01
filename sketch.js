@@ -1,7 +1,9 @@
 let mazeData;
+let path = []
 
 async function setup() {
     mazeData = await loadJSON('maze.json');
+    path = [mazeData.start]
     const canvasSize = mazeData.size * mazeData.cellsize + 5;
     let canvas = createCanvas(canvasSize, canvasSize);
     canvas.parent('maze-container');
@@ -18,11 +20,18 @@ function draw() {
 }
 
 function keyPressed(){
+    if (!mazeData) return;
+    let currentCell = path.at(-1);
     if (key === BACKSPACE || key === DELETE){
         undoButton();
     }
     if (key === 'e' || key === 'E'){
         eraseButton();
+    }
+    if (key === UP_ARROW || key === 'W' || key === 'w'){
+        if (mazeData.maze[currentCell[0]][currentCell[1]]['top'] === false){
+            path.push([currentCell[0] - 1, currentCell[1]]);
+        }
     }
 }
 
